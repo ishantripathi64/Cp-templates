@@ -1,0 +1,90 @@
+int B;
+
+int curr;
+vector<int>freq(MAXN);
+vector<int>a(MAXN);
+struct Query{
+    int l,r, index;
+
+    bool operator < (Query other)
+    {
+        if(l/B !=other.l/B)
+            return l/B < other.l/B;
+        
+        return  r < other.r;
+    } 
+
+};
+
+void add(int l)
+{
+    if(l==-1)
+        return;
+    int t=freq[a[l]];
+    freq[a[l]]++;
+
+    curr+=(1+2*t)*a[l];
+}
+
+void rem(int l)
+{
+    if(l==-1)
+        return;
+    int t=freq[a[l]];
+    freq[a[l]]--;
+
+    /*
+        (t-1)2-t2
+    -2f+1
+
+    */
+    curr+=(a[l]*(1-2*t));
+}
+
+/*
+    int B;
+
+int curr;
+vector<int>freq(MAXN);
+vector<int>a(MAXN);
+struct Query{
+    int l,r, index;
+
+    bool operator < (Query other)
+    {
+        if(l/B !=other.l/B)
+            return l/B < other.l/B;
+        
+        return  r < other.r;
+    } 
+
+};
+
+void add(int l)
+{
+    if(l==-1)
+        return;
+    int t=freq[a[l]];
+    freq[a[l]]++;
+
+    curr+=(1+2*t)*a[l];
+}
+
+void rem(int l)
+{
+    if(l==-1)
+        return;
+    int t=freq[a[l]];
+    freq[a[l]]--;
+
+    /*
+        (t-1)2-t2
+    -2f+1
+
+    */
+    curr+=(a[l]*(1-2*t));
+}
+
+
+
+*/
